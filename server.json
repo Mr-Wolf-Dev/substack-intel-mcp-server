@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.Mr-Wolf-Dev/substack-intel-mcp-server",
+  "title": "Substack Newsletter Archive, Posts & RSS Intel + MCP",
+  "description": "Keyless HTTP-only Apify Actor & MCP Server for Substack archives, engagement metrics, and RSS.",
+  "repository": {
+    "url": "https://github.com/Mr-Wolf-Dev/substack-intel-mcp-server",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mr-wolf-1--substack-intel-mcp-server.apify.actor/mcp"
+    }
+  ]
+}

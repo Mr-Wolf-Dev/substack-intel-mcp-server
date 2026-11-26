@@ -1,0 +1,42 @@
+{
+  "title": "Substack Newsletter Intelligence Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "publications": {
+      "title": "Substack Publications",
+      "type": "array",
+      "description": "Substack URLs, custom domains, or slugs (e.g. [\"newsletter.pragmaticengineer.com\"]).",
+      "editor": "stringList",
+      "prefill": ["newsletter.pragmaticengineer.com"]
+    },
+    "sort": {
+      "title": "Sort Order",
+      "type": "string",
+      "description": "Fetch newest or top posts.",
+      "enum": ["new", "top"],
+      "default": "new"
+    },
+    "searchQuery": {
+      "title": "Keyword Filter",
+      "type": "string",
+      "description": "Optional keyword filter across title, subtitle, preview text, and authors.",
+      "editor": "textfield"
+    },
+    "audience": {
+      "title": "Audience Tier",
+      "type": "string",
+      "description": "Filter all, free (everyone), or paid (only_paid) posts.",
+      "enum": ["all", "everyone", "only_paid"],
+      "default": "all"
+    },
+    "maxPostsPerPublication": {
+      "title": "Max Posts Per Publication",
+      "type": "integer",
+      "description": "Maximum posts to extract per publication (1-50).",
+      "default": 20,
+      "minimum": 1,
+      "maximum": 50
+    }
+  }
+}

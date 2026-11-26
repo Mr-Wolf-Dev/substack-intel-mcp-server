@@ -1,0 +1,14 @@
+{
+  "actorSpecification": 1,
+  "name": "substack-intel-mcp-server",
+  "title": "Substack Newsletter Archive, Posts & RSS Intel + MCP",
+  "description": "Keyless HTTP-only Apify Actor & Standby/Stdio MCP Server extracting Substack newsletter posts, authors, engagement metrics (reactions, comments, restacks), audience tiers, and RSS feeds.",
+  "version": "0.1",
+  "usesStandbyMode": true,
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}

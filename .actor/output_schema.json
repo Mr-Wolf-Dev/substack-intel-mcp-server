@@ -1,0 +1,20 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Substack Newsletter Intelligence Output",
+  "description": "Normalized Substack posts, authors, engagement metrics, and RSS feed items.",
+  "type": "object",
+  "properties": {
+    "overview": {
+      "type": "string",
+      "title": "Substack Posts Overview",
+      "description": "Table view of extracted Substack posts.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+    },
+    "dataset": {
+      "type": "string",
+      "title": "Full Substack Dataset (JSON)",
+      "description": "Complete JSON dataset of Substack posts and engagement metrics.",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}
