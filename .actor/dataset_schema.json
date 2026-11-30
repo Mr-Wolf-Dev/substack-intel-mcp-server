@@ -4,34 +4,118 @@
     "$schema": "http://json-schema.org/draft-07/schema#",
     "type": "object",
     "properties": {
-      "postId": { "type": "string", "description": "Canonical Substack post ID." },
-      "publicationUrl": { "type": "string", "description": "Publication origin URL." },
-      "title": { "type": "string", "description": "Post title." },
-      "subtitle": { "type": ["string", "null"], "description": "Post subtitle." },
-      "url": { "type": "string", "description": "Canonical post URL." },
-      "type": { "type": "string", "description": "Post type (newsletter, podcast, thread)." },
-      "audience": { "type": "string", "description": "Audience tier (everyone, only_paid)." },
-      "postDate": { "type": ["string", "null"], "description": "Publication date." },
-      "reactionsCount": { "type": "integer", "description": "Likes/reactions count." },
-      "commentsCount": { "type": "integer", "description": "Comments count." }
+      "postId": {
+        "type": "string",
+        "description": "Canonical Substack post ID."
+      },
+      "publicationUrl": {
+        "type": "string",
+        "description": "Publication origin URL."
+      },
+      "title": {
+        "type": "string",
+        "description": "Post title."
+      },
+      "subtitle": {
+        "type": ["string", "null"],
+        "description": "Post subtitle."
+      },
+      "slug": {
+        "type": ["string", "null"],
+        "description": "URL slug of the post (null on the RSS fallback)."
+      },
+      "url": {
+        "type": "string",
+        "description": "Canonical post URL."
+      },
+      "type": {
+        "type": "string",
+        "description": "Post type (newsletter, podcast, thread)."
+      },
+      "audience": {
+        "type": "string",
+        "description": "Audience tier (everyone, only_paid). 'unknown' when the post came from the RSS fallback."
+      },
+      "postDate": {
+        "type": ["string", "null"],
+        "description": "Publication date: ISO 8601 from the archive API, RSS pubDate text on the fallback."
+      },
+      "wordCount": {
+        "type": ["integer", "null"],
+        "description": "Word count reported by Substack (null when missing or on the RSS fallback)."
+      },
+      "reactionsCount": {
+        "type": ["integer", "null"],
+        "description": "Likes/reactions count. null when the post came from the RSS fallback (not available there)."
+      },
+      "commentsCount": {
+        "type": ["integer", "null"],
+        "description": "Comments count. null on the RSS fallback."
+      },
+      "restacksCount": {
+        "type": ["integer", "null"],
+        "description": "Restacks count. null on the RSS fallback."
+      },
+      "authors": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Author names from the post bylines."
+      },
+      "podcastDurationSeconds": {
+        "type": ["number", "null"],
+        "description": "Audio length in seconds for podcast posts, otherwise null."
+      },
+      "coverImage": {
+        "type": ["string", "null"],
+        "description": "Cover image URL."
+      },
+      "previewText": {
+        "type": ["string", "null"],
+        "description": "Truncated body text exposed by Substack (max 300 characters on the RSS fallback)."
+      },
+      "sourceFeed": {
+        "type": "string",
+        "description": "Data source: archive_api (full metrics) or rss_feed (fallback, no engagement metrics)."
+      }
     },
     "required": ["postId", "publicationUrl", "title", "url", "audience"]
   },
   "views": {
     "overview": {
       "title": "Substack Posts Overview",
+      "description": "One row per post: title, free/paid audience tier, publication date, reactions, comments and post URL.",
       "transformation": {
         "fields": ["title", "audience", "postDate", "reactionsCount", "commentsCount", "url"]
       },
       "display": {
         "component": "table",
         "properties": {
-          "title": { "label": "Title", "format": "text" },
-          "audience": { "label": "Audience", "format": "text" },
-          "postDate": { "label": "Date", "format": "date" },
-          "reactionsCount": { "label": "Reactions", "format": "number" },
-          "commentsCount": { "label": "Comments", "format": "number" },
-          "url": { "label": "URL", "format": "link" }
+          "title": {
+            "label": "Title",
+            "format": "text"
+          },
+          "audience": {
+            "label": "Audience",
+            "format": "text"
+          },
+          "postDate": {
+            "label": "Date",
+            "format": "date"
+          },
+          "reactionsCount": {
+            "label": "Reactions",
+            "format": "number"
+          },
+          "commentsCount": {
+            "label": "Comments",
+            "format": "number"
+          },
+          "url": {
+            "label": "URL",
+            "format": "link"
+          }
         }
       }
     }

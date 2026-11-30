@@ -66,6 +66,10 @@ describe('substack-parser', () => {
     const posts = parseRssFeedPosts('https://demo.substack.com', rss);
     expect(posts).toHaveLength(1);
     expect(posts[0]?.sourceFeed).toBe('rss_feed');
+    expect(posts[0]?.reactionsCount).toBeNull();
+    expect(posts[0]?.commentsCount).toBeNull();
+    expect(posts[0]?.restacksCount).toBeNull();
+    expect(posts[0]?.audience).toBe('unknown');
     expect(posts[0]?.authors).toEqual(['Bob']);
   });
 });

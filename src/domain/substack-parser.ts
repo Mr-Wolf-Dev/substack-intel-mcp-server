@@ -93,12 +93,12 @@ export function parseRssFeedPosts(
       slug: null,
       url,
       type: 'newsletter',
-      audience: 'everyone',
+      audience: 'unknown',
       postDate: pubDate,
       wordCount: null,
-      reactionsCount: 0,
-      commentsCount: 0,
-      restacksCount: 0,
+      reactionsCount: null,
+      commentsCount: null,
+      restacksCount: null,
       authors: creator ? [creator] : [],
       podcastDurationSeconds: null,
       coverImage: null,
@@ -139,18 +139,19 @@ export function computePublicationStats(
   publicationUrl: string,
   posts: SubstackPost[],
 ): SubstackPublicationStats {
-  const totalReactions = posts.reduce((acc, p) => acc + p.reactionsCount, 0);
-  const totalComments = posts.reduce((acc, p) => acc + p.commentsCount, 0);
+  const totalReactions = posts.reduce((acc, p) => acc + (p.reactionsCount ?? 0), 0);
+  const totalComments = posts.reduce((acc, p) => acc + (p.commentsCount ?? 0), 0);
+  const withReactions = posts.filter((p) => p.reactionsCount !== null).length;
   const paidCount = posts.filter((p) => p.audience === 'only_paid').length;
 
   return {
     publicationUrl,
     postCount: posts.length,
-    freeCount: posts.length - paidCount,
+    freeCount: posts.filter((p) => p.audience === 'everyone').length,
     paidCount,
     totalReactions,
     totalComments,
-    avgReactionsPerPost: posts.length > 0 ? Number((totalReactions / posts.length).toFixed(1)) : 0,
+    avgReactionsPerPost: withReactions > 0 ? Number((totalReactions / withReactions).toFixed(1)) : 0,
     latestPostDate: posts[0]?.postDate ?? null,
   };
 }

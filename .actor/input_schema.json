@@ -2,38 +2,44 @@
   "title": "Substack Newsletter Intelligence Input",
   "type": "object",
   "schemaVersion": 1,
+  "description": "Extract posts, authors, reactions, comments, restacks and free/paid tier from Substack publications (URL, custom domain or slug). Each post written to the dataset is one post-extracted event. No login or API key needed.",
   "properties": {
     "publications": {
       "title": "Substack Publications",
       "type": "array",
-      "description": "Substack URLs, custom domains, or slugs (e.g. [\"newsletter.pragmaticengineer.com\"]).",
+      "description": "Substack URLs, custom domains or slugs, one per line (e.g. newsletter.pragmaticengineer.com, example.substack.com or just example). Duplicates are removed.",
       "editor": "stringList",
-      "prefill": ["newsletter.pragmaticengineer.com"]
+      "prefill": ["newsletter.pragmaticengineer.com"],
+      "default": ["newsletter.pragmaticengineer.com"],
+      "sectionCaption": "Publications"
     },
     "sort": {
       "title": "Sort Order",
       "type": "string",
-      "description": "Fetch newest or top posts.",
+      "description": "Fetch the newest posts or Substack's top posts.",
       "enum": ["new", "top"],
-      "default": "new"
+      "default": "new",
+      "enumTitles": ["Newest first", "Top posts"]
     },
     "searchQuery": {
       "title": "Keyword Filter",
       "type": "string",
-      "description": "Optional keyword filter across title, subtitle, preview text, and authors.",
-      "editor": "textfield"
+      "description": "Optional keyword (case-insensitive substring) matched in title, subtitle, preview text and authors. Applied to the posts already read, not to the whole archive.",
+      "editor": "textfield",
+      "sectionCaption": "Filters"
     },
     "audience": {
       "title": "Audience Tier",
       "type": "string",
-      "description": "Filter all, free (everyone), or paid (only_paid) posts.",
+      "description": "Keep all posts, only free posts (everyone) or only paid posts (only_paid). RSS fallback posts have audience \"unknown\" and are kept only with \"all\".",
       "enum": ["all", "everyone", "only_paid"],
-      "default": "all"
+      "default": "all",
+      "enumTitles": ["All posts", "Free posts only", "Paid posts only"]
     },
     "maxPostsPerPublication": {
       "title": "Max Posts Per Publication",
       "type": "integer",
-      "description": "Maximum posts to extract per publication (1-50).",
+      "description": "Maximum posts to extract per publication (1-50). Fetched from the Substack archive API in pages of 25; RSS is used only if the archive API fails (then reactions/comments are null and audience is 'unknown').",
       "default": 20,
       "minimum": 1,
       "maximum": 50

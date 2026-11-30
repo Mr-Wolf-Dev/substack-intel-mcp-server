@@ -51,9 +51,9 @@ export interface SubstackPost {
   audience: string;
   postDate: string | null;
   wordCount: number | null;
-  reactionsCount: number;
-  commentsCount: number;
-  restacksCount: number;
+  reactionsCount: number | null;
+  commentsCount: number | null;
+  restacksCount: number | null;
   authors: string[];
   podcastDurationSeconds: number | null;
   coverImage: string | null;
