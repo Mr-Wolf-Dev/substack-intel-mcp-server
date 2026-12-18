@@ -1,6 +1,8 @@
 # Substack Newsletter Archive, Posts & RSS Intel + MCP
 
 [![Glama MCP Server](https://glama.ai/mcp/servers/Mr-Wolf-Dev/substack-intel-mcp-server/badges/score.svg)](https://glama.ai/mcp/servers/Mr-Wolf-Dev/substack-intel-mcp-server)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-mr-wolf-dev-substack-intel-mcp-server-14f23bdc/badge.svg)](https://www.tensorblock.co/mcp/servers/github-mr-wolf-dev-substack-intel-mcp-server-14f23bdc)
+
 
 Extract **Substack newsletter posts** with **authors, likes (reactions), comments, restacks, word count, free/paid audience tier** and podcast duration from any publication: `name.substack.com`, a custom domain or just the slug. One normalized record per post, ready for spreadsheets, dashboards and AI agents.
 
